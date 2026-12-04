@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR ANKIT KUMAR FILES — Vault</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070d19;
+      --bg-grad-1: rgba(56, 189, 248, 0.14);
+      --bg-grad-2: rgba(168, 85, 247, 0.14);
+      --bg-grad-3: rgba(16, 185, 129, 0.11);
+      --surface: #10192d;
+      --surface-2: #16223d;
+      --surface-3: #1e2e52;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --sky: #38bdf8;
+      --indigo: #818cf8;
+      --purple: #c084fc;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 42%),
+        radial-gradient(circle at 88% 14%, var(--bg-grad-2), transparent 44%),
+        radial-gradient(circle at 50% 92%, var(--bg-grad-3), transparent 46%);
+      overflow-x: hidden;
+    }
+
+    /* AUTH SCREEN */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(160deg, rgba(22, 34, 61, 0.96), rgba(13, 21, 38, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    .auth-card h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd, #e9d5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .auth-card p.auth-sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .styled-input,
+    .styled-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(7, 13, 25, 0.85);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus,
+    .styled-input:focus,
+    .styled-select:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s, filter 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-full { width: 100%; }
+    .btn-sm { padding: 8px 13px; font-size: 12px; border-radius: 10px; }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #0284c7, #3b82f6);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+    .btn-sky:hover { filter: brightness(1.08); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #032619;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover { filter: brightness(1.07); }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.3);
+    }
+    .btn-purple:hover { filter: brightness(1.08); }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #1f1202;
+    }
+    .btn-amber:hover { filter: brightness(1.07); }
+
+    .btn-ghost {
+      background: rgba(30, 46, 82, 0.72);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { background: rgba(44, 66, 115, 0.9); }
+
+    .btn-rose {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.38);
+    }
+    .btn-rose:hover { background: rgba(244, 63, 94, 0.26); }
+
+    .auth-switch {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .auth-switch a {
+      color: #7dd3fc;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .auth-switch a:hover { text-decoration: underline; }
+
+    .msg-line {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* MAIN APP SHELL */
+    #app-screen {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+    }
+
+    /* TOP 3-LINE BRAND + PROFILE HEADER */
+    .top-brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(125deg, rgba(22, 34, 61, 0.94), rgba(15, 23, 42, 0.96));
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-three-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .brand-line-1 {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .brand-line-2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-line-3 {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      color: #f3e8ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .profile-pill-btn:hover {
+      filter: brightness(1.12);
+    }
+    .avatar-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      color: #070d19;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MODULE SELECTOR BOXES (CLICK TO OPEN ONLY THAT BOX) */
+    .module-switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mod-box {
+      position: relative;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(16, 25, 45, 0.88);
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .mod-box[data-mod="upload"] {
+      background: linear-gradient(155deg, rgba(14, 116, 144, 0.22), rgba(16, 25, 45, 0.92));
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .mod-box[data-mod="create"] {
+      background: linear-gradient(155deg, rgba(4, 120, 87, 0.22), rgba(16, 25, 45, 0.92));
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .mod-box[data-mod="files"] {
+      background: linear-gradient(155deg, rgba(109, 40, 217, 0.22), rgba(16, 25, 45, 0.92));
+      border-color: rgba(192, 132, 252, 0.3);
+    }
+    .mod-box[data-mod="groups"] {
+      background: linear-gradient(155deg, rgba(180, 83, 9, 0.22), rgba(16, 25, 45, 0.92));
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .mod-box.active {
+      outline: 2px solid #ffffff;
+      outline-offset: -2px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .mod-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mod-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .mod-box[data-mod="upload"] .mod-icon-badge { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .mod-box[data-mod="create"] .mod-icon-badge { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
+    .mod-box[data-mod="files"] .mod-icon-badge { background: rgba(192, 132, 252, 0.22); color: #e9d5ff; }
+    .mod-box[data-mod="groups"] .mod-icon-badge { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
+
+    .mod-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+    }
+
+    .mod-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .mod-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* DEDICATED SINGLE-VIEW STAGE (SHOWS ONLY SELECTED BOX) */
+    .active-stage-panel {
+      display: none;
+      background: linear-gradient(165deg, rgba(19, 30, 54, 0.96), rgba(11, 18, 34, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    .active-stage-panel.open {
+      display: block;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .drop-area {
+      border: 2px dashed rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      background: rgba(7, 13, 25, 0.65);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 14px;
+    }
+
+    .drop-area:hover,
+    .drop-area.dragover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .drop-main { font-size: 13.5px; font-weight: 700; color: #f8fafc; }
+    .drop-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .picked-file-badge {
+      display: none;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .upload-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .create-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .files-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .files-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .vault-file-card {
+      background: rgba(22, 34, 61, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .vault-file-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chip-group {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+    }
+
+    .chip-ext {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      color: #e9d5ff;
+    }
+
+    .vault-file-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 10px;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .vault-file-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .vault-file-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .group-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .group-filter-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(22, 34, 61, 0.85);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .group-filter-chip.active {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #1c1002;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .add-group-row {
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+    }
+
+    /* BOTTOM DETAILS SUMMARY STRIP (CLEAN DETAILS AT THE BOTTOM) */
+    .bottom-details-card {
+      margin-top: 26px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 25, 45, 0.9), rgba(10, 16, 30, 0.96));
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .bottom-details-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .bottom-details-item strong {
+      color: #e2e8f0;
+    }
+
+    /* MODALS (PROFILE & FULL EXCEL EDITOR) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, #16223d, #0d1526);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .profile-info-box {
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .profile-section-divider {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* FULL EXCEL EDITOR MODAL */
+    #editor-modal {
+      padding: 10px;
+      flex-direction: column;
+    }
+
+    .excel-shell {
+      width: 100%;
+      height: 100%;
+      background: #0d1526;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .excel-topbar {
+      padding: 10px 16px;
+      background: #131f38;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .formula-bar {
+      padding: 7px 16px;
+      background: #09101f;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .cell-ref-tag {
+      min-width: 58px;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #172540;
+      border: 1px solid #2b3f66;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .formula-input {
+      flex: 1;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #2b3f66;
+      background: #101b30;
+      color: #f8fafc;
+      font-size: 13px;
+      outline: none;
+    }
+    .formula-input:focus { border-color: #38bdf8; }
+
+    .excel-tabs-bar {
+      padding: 7px 16px;
+      background: #0a1120;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+    }
+
+    .sheet-tab-chip {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid #283856;
+      background: #121d33;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sheet-tab-chip.active {
+      background: linear-gradient(135deg, #0284c7, #3b82f6);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .grid-scroller {
+      flex: 1;
+      overflow: auto;
+      background: #070d19;
+      position: relative;
+    }
+
+    table.full-sheet {
+      border-collapse: collapse;
+      table-layout: fixed;
+      width: max-content;
+      background: #0f172a;
+      font-size: 13px;
+    }
+
+    table.full-sheet th.corner-th {
+      width: 56px;
+      min-width: 56px;
+      max-width: 56px;
+      height: 30px;
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 5;
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      text-align: center;
+      font-size: 11.5px;
+    }
+
+    table.full-sheet th.col-th {
+      width: 120px;
+      min-width: 120px;
+      max-width: 120px;
+      height: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    table.full-sheet td.row-th {
+      width: 56px;
+      min-width: 56px;
+      max-width: 56px;
+      height: 30px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #162036;
+      color: #94a3b8;
+      border: 1px solid #283548;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    table.full-sheet td.grid-cell {
+      width: 120px;
+      min-width: 120px;
+      max-width: 120px;
+      height: 30px;
+      border: 1px solid #1e293b;
+      padding: 4px 7px;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      outline: none;
+    }
+
+    table.full-sheet td.grid-cell:focus {
+      background: #172554;
+      outline: 2px solid #38bdf8;
+      outline-offset: -2px;
+      white-space: pre-wrap;
+      overflow: visible;
+      z-index: 4;
+      position: relative;
+    }
+
+    @media (max-width: 920px) {
+      .module-switcher-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-container { padding: 14px 12px 34px; }
+      .create-actions-grid { grid-template-columns: 1fr; }
+      .top-brand-bar { padding: 12px 14px; }
+      .brand-line-2 { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="login-screen">
+    <form class="auth-card" id="auth-form" novalidate>
+      <div class="auth-badge">✨ PRIVATE CLOUD VAULT</div>
+      <h1>MR ANKIT KUMAR FILES</h1>
+      <p class="auth-sub" id="auth-subtitle">Login with your registered Email ID &amp; Password</p>
+
+      <div class="field" id="name-group" style="display:none;">
+        <label for="auth-name">Full Name</label>
+        <input type="text" id="auth-name" placeholder="Enter full name" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="auth-email">User Email ID</label>
+        <input type="email" id="auth-email" placeholder="example@gmail.com" autocomplete="username" />
+      </div>
+
+      <div class="field">
+        <label for="auth-pass">Password</label>
+        <input type="password" id="auth-pass" placeholder="Minimum 6 characters" autocomplete="current-password" />
+      </div>
+
+      <button type="submit" class="btn btn-sky btn-full" id="auth-submit-btn">Login</button>
+      <div class="msg-line" id="auth-msg"></div>
+
+      <div class="auth-switch" id="switch-mode-text">
+        New user? <a id="toggle-auth-link" href="javascript:void(0)">Create Account</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="app-screen">
+    <div class="app-container">
+
+      <!-- 3-LINE HEADER + PROFILE BUTTON (Change Password moved inside Profile) -->
+      <header class="top-brand-bar">
+        <div class="brand-three-lines">
+          <div class="brand-line-1">MR ANKIT KUMAR FILES</div>
+          <div class="brand-line-2" id="header-user-name">Vault Member</div>
+          <div class="brand-line-3" id="header-user-email">user@example.com</div>
+        </div>
+
+        <button type="button" class="profile-pill-btn" id="open-profile-btn">
+          <span class="avatar-dot" id="header-avatar">A</span>
+          <span>Profile</span>
+        </button>
+      </header>
+
+      <!-- 4 SEPARATE COLORFUL BOXES: CLICK ANY BOX TO OPEN ONLY THAT ONE -->
+      <section class="module-switcher-grid" aria-label="Workspace Boxes">
+        <button type="button" class="mod-box active" data-mod="upload" id="box-btn-upload">
+          <div class="mod-top-row">
+            <span class="mod-icon-badge">↑</span>
+            <span class="mod-pill">Upload</span>
+          </div>
+          <div class="mod-title">Upload File</div>
+          <div class="mod-sub">Add Excel, CSV or docs to your vault</div>
+        </button>
+
+        <button type="button" class="mod-box" data-mod="create" id="box-btn-create">
+          <div class="mod-top-row">
+            <span class="mod-icon-badge">+</span>
+            <span class="mod-pill">New</span>
+          </div>
+          <div class="mod-title">Create Sheet</div>
+          <div class="mod-sub">Start blank or template Excel sheet</div>
+        </button>
+
+        <button type="button" class="mod-box" data-mod="files" id="box-btn-files">
+          <div class="mod-top-row">
+            <span class="mod-icon-badge">📄</span>
+            <span class="mod-pill" id="files-count-badge">0</span>
+          </div>
+          <div class="mod-title">Saved Files</div>
+          <div class="mod-sub">Open, download or delete stored files</div>
+        </button>
+
+        <button type="button" class="mod-box" data-mod="groups" id="box-btn-groups">
+          <div class="mod-top-row">
+            <span class="mod-icon-badge">📁</span>
+            <span class="mod-pill" id="groups-count-badge">0</span>
+          </div>
+          <div class="mod-title">Groups &amp; Filter</div>
+          <div class="mod-sub">Filter by folder or add new group</div>
+        </button>
+      </section>
+
+      <!-- BOX 1 STAGE: UPLOAD FILE -->
+      <section class="active-stage-panel open" id="stage-upload">
+        <div class="stage-header">
+          <div class="stage-title">↑ Upload File to Vault</div>
+          <span class="msg-line" id="upload-feedback" style="margin:0; text-align:right;"></span>
+        </div>
+
+        <div class="drop-area" id="drop-zone">
+          <div class="drop-main">Tap here to choose a file or drag &amp; drop</div>
+          <div class="drop-hint">Supports .xlsx, .xls, .csv, .pdf, .txt, images (Max 850 KB)</div>
+          <div class="picked-file-badge" id="selected-file-label"></div>
+          <input type="file" id="file-input" style="display:none;" />
+        </div>
+
+        <div class="upload-controls">
+          <select id="upload-group-select" class="styled-select" style="flex:1; min-width:180px;"></select>
+          <button type="button" class="btn btn-sky" id="upload-file-btn">Upload Now</button>
+        </div>
+      </section>
+
+      <!-- BOX 2 STAGE: CREATE NEW SHEET -->
+      <section class="active-stage-panel" id="stage-create">
+        <div class="stage-header">
+          <div class="stage-title">+ Create New Excel Spreadsheet</div>
+          <span class="msg-line" id="create-feedback" style="margin:0; text-align:right;"></span>
+        </div>
+
+        <div class="create-actions-grid">
+          <button type="button" class="btn btn-emerald" id="full-blank-excel-btn">+ Blank Full Excel Sheet</button>
+          <button type="button" class="btn btn-sky" id="new-excel-btn">+ Starter Template Sheet</button>
+        </div>
+      </section>
+
+      <!-- BOX 3 STAGE: SAVED FILES -->
+      <section class="active-stage-panel" id="stage-files">
+        <div class="stage-header">
+          <div class="stage-title">📄 Saved Files (<span id="active-filter-label">All Files</span>)</div>
+          <input type="text" id="file-search-input" class="styled-input" placeholder="Search file name..." style="max-width:240px; padding:8px 12px;" />
+        </div>
+        <div class="files-cards-grid" id="files-grid"></div>
+      </section>
+
+      <!-- BOX 4 STAGE: GROUPS -->
+      <section class="active-stage-panel" id="stage-groups">
+        <div class="stage-header">
+          <div class="stage-title">📁 Manage &amp; Filter Groups</div>
+        </div>
+        <div class="group-chips-wrap" id="group-chips-list"></div>
+        <div class="add-group-row">
+          <input type="text" id="new-group-input" class="styled-input" placeholder="Enter new group name..." />
+          <button type="button" class="btn btn-amber btn-sm" id="add-group-btn">+ Add</button>
+        </div>
+      </section>
+
+      <!-- DETAILS AT THE BOTTOM -->
+      <footer class="bottom-details-card">
+        <div class="bottom-details-left">
+          <span class="bottom-details-item"><strong>Account:</strong> <span id="footer-email">-</span></span>
+          <span class="bottom-details-item"><strong>Active Group:</strong> <span id="footer-group">All Files</span></span>
+          <span class="bottom-details-item"><strong>Total Files:</strong> <span id="footer-count">0</span></span>
+        </div>
+        <div id="footer-sync-status">Session Active</div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL (Password Change & Logout live here) -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="profile-modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <h3 style="font-size:18px; font-weight:800;">Profile &amp; Security</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-profile-btn">✕</button>
+      </div>
+
+      <div class="profile-info-box">
+        <div><strong>Name:</strong> <span id="profile-name-val">-</span></div>
+        <div><strong>Email ID:</strong> <span id="profile-email-val">-</span></div>
+        <div><strong>Saved Files:</strong> <span id="profile-files-val">0</span></div>
+      </div>
+
+      <div>
+        <div style="font-size:13.5px; font-weight:700; margin-bottom:10px; color:#7dd3fc;">Change Password</div>
+        <div class="field">
+          <label for="new-password-input">New Password</label>
+          <input type="password" id="new-password-input" placeholder="Minimum 6 characters" />
+        </div>
+        <button type="button" class="btn btn-emerald btn-full" id="save-pass-btn">Update Password</button>
+        <div class="msg-line" id="pass-msg"></div>
+      </div>
+
+      <div class="profile-section-divider">
+        <button type="button" class="btn btn-rose btn-full" id="logout-btn">Logout Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL EXCEL SPREADSHEET MODAL -->
+  <div class="modal-backdrop" id="editor-modal">
+    <div class="excel-shell">
+      <div class="excel-topbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong id="editor-filename" style="font-size:14.5px; color:#fff;">Sheet.xlsx</strong>
+          <span id="editor-status" style="font-size:12px; color:#34d399; font-weight:600;">Ready</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+          <button type="button" class="btn btn-ghost btn-sm" id="add-sheet-tab-btn">+ Tab</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="add-row-btn">+ 25 Rows</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="add-col-btn">+ 6 Cols</button>
+          <button type="button" class="btn btn-emerald btn-sm" id="save-sheet-btn">Save</button>
+          <button type="button" class="btn btn-sky btn-sm" id="download-sheet-btn">Download .xlsx</button>
+          <button type="button" class="btn btn-rose btn-sm" id="close-editor-btn">Close</button>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <span class="cell-ref-tag" id="active-cell-ref">A1</span>
+        <input type="text" class="formula-input" id="formula-bar-input" placeholder="Type value or formula (e.g. =SUM(A1:A5))..." />
+      </div>
+
+      <div class="excel-tabs-bar" id="sheet-tabs"></div>
+      <div class="grid-scroller" id="table-wrap"></div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("error", function (ev) {
+      var msg = document.getElementById("auth-msg");
+      if (msg && document.getElementById("login-screen").style.display !== "none") {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Error: " + (ev.message || "Unexpected error");
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      updatePassword,
+      updateProfile,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBz1elQXHwA7g-7zux0OREYwazQXyBrJ4U",
+      authDomain: "ankit-vault-c44e2.firebaseapp.com",
+      projectId: "ankit-vault-c44e2",
+      storageBucket: "ankit-vault-c44e2.firebasestorage.app",
+      appId: "1:968430841330:web:3174eaa30221ba91b04f6b"
+    };
+
+    // Full Excel-like default grid size (Rows x Columns)
+    const DEFAULT_ROWS = 200;
+    const DEFAULT_COLS = 52; // A through AZ
+
+    let isRegisterMode = false;
+    let currentUser = { uid: "", email: "", name: "" };
+    let groups = ["All Files", "Office Work", "Accounts & Finance", "Personal Docs"];
+    let activeGroup = "All Files";
+    let activeBox = "upload";
+    let searchQuery = "";
+    let userFiles = [];
+
+    let currentWorkbook = null;
+    let currentSheetName = "";
+    let currentEditingFile = null;
+    let selectedRowIdx = 0;
+    let selectedColIdx = 0;
+
+    let fbAuth = null;
+    let fbDb = null;
+
+    const authMsgEl = document.getElementById("auth-msg");
+    function setAuthMsg(color, text) {
+      authMsgEl.style.color = color;
+      authMsgEl.textContent = text;
+    }
+
+    function setBoxFeedback(elId, color, text) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.style.color = color;
+      el.textContent = text;
+    }
+
+    async function initFirebase() {
+      for (const app of getApps()) {
+        await deleteApp(app);
+      }
+      const app = initializeApp(FIREBASE_CONFIG);
+      fbAuth = getAuth(app);
+      fbDb = getFirestore(app);
+
+      try {
+        await setPersistence(fbAuth, browserLocalPersistence);
+      } catch (e) {}
+
+      // Persist session across page reloads
+      onAuthStateChanged(fbAuth, async (user) => {
+        if (user && user.email) {
+          let displayName = user.displayName || user.email.split("@")[0];
+          try {
+            const snap = await getDoc(doc(fbDb, "users", user.uid));
+            if (snap.exists() && snap.data().name) {
+              displayName = snap.data().name;
+            }
+          } catch (e) {}
+          enterWorkspace({
+            uid: user.uid,
+            email: user.email.toLowerCase(),
+            name: displayName
+          });
+        } else {
+          showLoginScreen();
+        }
+      });
+    }
+
+    function showLoginScreen() {
+      currentUser = { uid: "", email: "", name: "" };
+      document.getElementById("app-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+    }
+
+    async function enterWorkspace(userObj) {
+      currentUser = userObj;
+      setAuthMsg("", "");
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+
+      const cleanName = currentUser.name || "Vault Member";
+      document.getElementById("header-user-name").textContent = cleanName;
+      document.getElementById("header-user-email").textContent = currentUser.email;
+      document.getElementById("header-avatar").textContent = cleanName.charAt(0).toUpperCase() || "U";
+      document.getElementById("footer-email").textContent = currentUser.email;
+
+      await loadUserData();
+      switchActiveBox(activeBox);
+    }
+
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("name-group").style.display = isRegisterMode ? "block" : "none";
+      document.getElementById("auth-subtitle").textContent = isRegisterMode
+        ? "Create your account, then sign in with Email & Password"
+        : "Login with your registered Email ID & Password";
+      document.getElementById("auth-submit-btn").textContent = isRegisterMode ? "Create Account" : "Login";
+      setAuthMsg("", "");
+      document.getElementById("switch-mode-text").innerHTML = isRegisterMode
+        ? 'Already have an account? <a id="toggle-auth-link" href="javascript:void(0)">Login</a>'
+        : 'New user? <a id="toggle-auth-link" href="javascript:void(0)">Create Account</a>';
+      document.getElementById("toggle-auth-link").addEventListener("click", toggleAuthMode);
+    }
+
+    async function handleAuthSubmit(e) {
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+      const nameVal = document.getElementById("auth-name").value.trim();
+      const emailVal = document.getElementById("auth-email").value.trim().toLowerCase();
+      const passVal = document.getElementById("auth-pass").value;
+
+      if (!emailVal) {
+        setAuthMsg("#fb7185", "Please enter your Email ID.");
+        return;
+      }
+      if (isRegisterMode && !nameVal) {
+        setAuthMsg("#fb7185", "Please enter your Full Name.");
+        return;
+      }
+      if (!passVal || passVal.length < 6) {
+        setAuthMsg("#fb7185", "Password must be at least 6 characters.");
+        return;
+      }
+
+      setAuthMsg("#7dd3fc", isRegisterMode ? "Creating account..." : "Logging in...");
+
+      try {
+        if (isRegisterMode) {
+          const cred = await createUserWithEmailAndPassword(fbAuth, emailVal, passVal);
+          await updateProfile(cred.user, { displayName: nameVal });
+          await setDoc(doc(fbDb, "users", cred.user.uid), {
+            name: nameVal,
+            email: emailVal,
+            ownerUid: cred.user.uid,
+            groups: ["All Files", "Office Work", "Accounts & Finance", "Personal Docs"],
+            files: [],
+            createdAt: Date.now()
+          });
+          await signOut(fbAuth);
+          document.getElementById("auth-pass").value = "";
+          isRegisterMode = false;
+          document.getElementById("name-group").style.display = "none";
+          document.getElementById("auth-subtitle").textContent = "Login with your registered Email ID & Password";
+          document.getElementById("auth-submit-btn").textContent = "Login";
+          document.getElementById("switch-mode-text").innerHTML =
+            'New user? <a id="toggle-auth-link" href="javascript:void(0)">Create Account</a>';
+          document.getElementById("toggle-auth-link").addEventListener("click", toggleAuthMode);
+          setAuthMsg("#34d399", "Account registered! Ab apni Email ID aur Password se Login karein.");
+        } else {
+          await signInWithEmailAndPassword(fbAuth, emailVal, passVal);
+        }
+      } catch (err) {
+        setAuthMsg("#fb7185", err.message || "Authentication error.");
+      }
+    }
+
+    async function handleLogout() {
+      document.getElementById("profile-modal").style.display = "none";
+      if (fbAuth) {
+        try { await signOut(fbAuth); } catch (e) {}
+      }
+      userFiles = [];
+      document.getElementById("auth-pass").value = "";
+      showLoginScreen();
+    }
+
+    function ensureDefaultGroups() {
+      const defaults = ["All Files", "Office Work", "Accounts & Finance", "Personal Docs"];
+      if (!Array.isArray(groups) || groups.length === 0) {
+        groups = [...defaults];
+      } else if (!groups.includes("All Files")) {
+        groups.unshift("All Files");
+      }
+    }
+
+    async function loadUserData() {
+      const defaults = ["All Files", "Office Work", "Accounts & Finance", "Personal Docs"];
+      if (!fbDb || !currentUser.uid) return;
+
+      const snap = await getDoc(doc(fbDb, "users", currentUser.uid));
+      if (snap.exists()) {
+        const d = snap.data();
+        if (d.name) {
+          currentUser.name = d.name;
+          document.getElementById("header-user-name").textContent = d.name;
+          document.getElementById("header-avatar").textContent = d.name.charAt(0).toUpperCase() || "U";
+        }
+        groups = Array.isArray(d.groups) && d.groups.length ? d.groups : [...defaults];
+        userFiles = Array.isArray(d.files) ? d.files : [];
+      } else {
+        groups = [...defaults];
+        userFiles = [];
+        await saveUserData();
+      }
+      ensureDefaultGroups();
+      activeGroup = "All Files";
+      searchQuery = "";
+      document.getElementById("file-search-input").value = "";
+      renderGroupsUI();
+      renderFilesUI();
+      updateCountersAndFooter();
+    }
+
+    async function saveUserData() {
+      if (!fbDb || !currentUser.uid) return;
+      ensureDefaultGroups();
+      await setDoc(doc(fbDb, "users", currentUser.uid), {
+        name: currentUser.name,
+        email: currentUser.email,
+        ownerUid: currentUser.uid,
+        groups,
+        files: userFiles,
+        updatedAt: Date.now()
+      }, { merge: true });
+      document.getElementById("footer-sync-status").textContent =
+        "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function switchActiveBox(boxName) {
+      activeBox = boxName;
+      document.querySelectorAll(".mod-box").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-mod") === boxName);
+      });
+      document.querySelectorAll(".active-stage-panel").forEach(panel => {
+        panel.classList.remove("open");
+      });
+      const targetPanel = document.getElementById("stage-" + boxName);
+      if (targetPanel) targetPanel.classList.add("open");
+    }
+
+    function renderGroupsUI() {
+      ensureDefaultGroups();
+      const chipsWrap = document.getElementById("group-chips-list");
+      const uploadSelect = document.getElementById("upload-group-select");
+      chipsWrap.innerHTML = "";
+      uploadSelect.innerHTML = "";
+
+      groups.forEach(g => {
+        const count = g === "All Files" ? userFiles.length : userFiles.filter(f => f.group === g).length;
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "group-filter-chip" + (g === activeGroup ? " active" : "");
+        chip.innerHTML = `<span>📁 ${g}</span><span>(${count})</span>`;
+        chip.addEventListener("click", () => {
+          activeGroup = g;
+          renderGroupsUI();
+          renderFilesUI();
+          updateCountersAndFooter();
+        });
+        chipsWrap.appendChild(chip);
+
+        if (g !== "All Files") {
+          const opt = document.createElement("option");
+          opt.value = g;
+          opt.textContent = g;
+          uploadSelect.appendChild(opt);
+        }
+      });
+
+      if (uploadSelect.options.length === 0) {
+        const fallback = document.createElement("option");
+        fallback.value = "Office Work";
+        fallback.textContent = "Office Work";
+        uploadSelect.appendChild(fallback);
+      }
+    }
+
+    async function addNewGroup() {
+      const inp = document.getElementById("new-group-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      ensureDefaultGroups();
+      if (!groups.includes(val)) {
+        groups.push(val);
+        await saveUserData();
+        inp.value = "";
+        renderGroupsUI();
+        updateCountersAndFooter();
+      }
+    }
+
+    function getExtensionBadge(fileName) {
+      const match = /\.([a-z0-9]+)$/i.exec(fileName || "");
+      return match ? match[1].toUpperCase() : "FILE";
+    }
+
+    function updateCountersAndFooter() {
+      const realGroupCount = groups.filter(g => g !== "All Files").length;
+      document.getElementById("files-count-badge").textContent = String(userFiles.length);
+      document.getElementById("groups-count-badge").textContent = String(realGroupCount);
+      document.getElementById("active-filter-label").textContent = activeGroup;
+      document.getElementById("footer-group").textContent = activeGroup;
+      document.getElementById("footer-count").textContent = String(userFiles.length);
+      document.getElementById("profile-files-val").textContent = String(userFiles.length);
+    }
+
+    function renderFilesUI() {
+      const grid = document.getElementById("files-grid");
+      grid.innerHTML = "";
+
+      const groupFiltered = activeGroup === "All Files"
+        ? userFiles
+        : userFiles.filter(f => f.group === activeGroup);
+
+      const finalList = searchQuery
+        ? groupFiltered.filter(f => f.name.toLowerCase().includes(searchQuery.toLowerCase()))
+        : groupFiltered;
+
+      if (finalList.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:#94a3b8; font-size:13.5px;">No files in this view yet. Use "Upload File" or "Create Sheet" above.</div>`;
+        return;
+      }
+
+      finalList.forEach(file => {
+        const isSpreadsheet = /\.(xlsx|xls|csv)$/i.test(file.name);
+        const card = document.createElement("div");
+        card.className = "vault-file-card";
+        card.innerHTML = `
+          <div>
+            <div class="vault-file-top">
+              <span class="chip-group">${file.group || "Office Work"}</span>
+              <span class="chip-ext">${getExtensionBadge(file.name)}</span>
+            </div>
+            <div class="vault-file-name">${file.name}</div>
+            <div class="vault-file-date">${new Date(file.updatedAt || Date.now()).toLocaleString()}</div>
+          </div>
+          <div class="vault-file-btns"></div>
+        `;
+
+        const btnsBox = card.querySelector(".vault-file-btns");
+
+        if (isSpreadsheet) {
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "btn btn-sky btn-sm";
+          openBtn.textContent = "Open Sheet";
+          openBtn.addEventListener("click", () => openFullExcelEditor(file.id));
+          btnsBox.appendChild(openBtn);
+        }
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn btn-ghost btn-sm";
+        dlBtn.textContent = "Download";
+        dlBtn.addEventListener("click", () => downloadVaultFile(file.id));
+        btnsBox.appendChild(dlBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-rose btn-sm";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteVaultFile(file.id));
+        btnsBox.appendChild(delBtn);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const slice = bytes.subarray(i, i + chunkSize);
+        binary += String.fromCharCode.apply(null, slice);
+      }
+      return btoa(binary);
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function updatePickedFileLabel(file) {
+      const badge = document.getElementById("selected-file-label");
+      if (file) {
+        const kb = (file.size / 1024).toFixed(1);
+        badge.style.display = "inline-block";
+        badge.textContent = `Selected: ${file.name} (${kb} KB)`;
+      } else {
+        badge.style.display = "none";
+        badge.textContent = "";
+      }
+    }
+
+    async function handleFileUpload() {
+      const fileInput = document.getElementById("file-input");
+      const file = fileInput.files[0];
+      const chosenGroup = document.getElementById("upload-group-select").value || "Office Work";
+
+      if (!file) {
+        setBoxFeedback("upload-feedback", "#fb7185", "Pehle ek file select karein.");
+        return;
+      }
+      if (file.size > 850000) {
+        setBoxFeedback("upload-feedback", "#fb7185", "File 850 KB se badi hai. Thodi chhoti file chunein.");
+        return;
+      }
+
+      setBoxFeedback("upload-feedback", "#7dd3fc", "Uploading file...");
+      try {
+        const buf = await file.arrayBuffer();
+        userFiles.unshift({
+          id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          name: file.name,
+          mimeType: file.type || "application/octet-stream",
+          group: chosenGroup,
+          base64Data: arrayBufferToBase64(buf),
+          updatedAt: Date.now()
+        });
+        await saveUserData();
+        fileInput.value = "";
+        updatePickedFileLabel(null);
+        renderGroupsUI();
+        renderFilesUI();
+        updateCountersAndFooter();
+        setBoxFeedback("upload-feedback", "#34d399", `Uploaded "${file.name}" into ${chosenGroup}!`);
+      } catch (err) {
+        setBoxFeedback("upload-feedback", "#fb7185", "Upload failed: " + (err.message || "Check connection"));
+      }
+    }
+
+    function buildFullGridMatrix(isTemplate) {
+      return Array.from({ length: DEFAULT_ROWS }, (_, rIdx) => {
+        if (isTemplate && rIdx === 0) {
+          const headerRow = new Array(DEFAULT_COLS).fill("");
+          headerRow[0] = "Sr No";
+          headerRow[1] = "Item / Name";
+          headerRow[2] = "Category";
+          headerRow[3] = "Quantity";
+          headerRow[4] = "Rate";
+          headerRow[5] = "Amount";
+          headerRow[6] = "Notes";
+          return headerRow;
+        }
+        return new Array(DEFAULT_COLS).fill("");
+      });
+    }
+
+    async function createNewSpreadsheet(isBlank) {
+      if (typeof XLSX === "undefined") {
+        setBoxFeedback("create-feedback", "#fb7185", "Spreadsheet engine load ho raha hai, dubara try karein.");
+        return;
+      }
+      const defaultTitle = isBlank ? "Blank_Sheet.xlsx" : "Record_Sheet.xlsx";
+      const enteredName = prompt("Enter Excel sheet name:", defaultTitle);
+      if (!enteredName) return;
+
+      const finalName = /\.xlsx$/i.test(enteredName.trim())
+        ? enteredName.trim()
+        : enteredName.trim() + ".xlsx";
+      const targetGroup = activeGroup === "All Files" ? "Office Work" : activeGroup;
+
+      const wb = XLSX.utils.book_new();
+      const matrix = buildFullGridMatrix(!isBlank);
+      const ws = XLSX.utils.aoa_to_sheet(matrix);
+      XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+
+      const outBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      const createdFile = {
+        id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name: finalName,
+        mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        group: targetGroup,
+        base64Data: arrayBufferToBase64(outBuffer),
+        updatedAt: Date.now()
+      };
+
+      userFiles.unshift(createdFile);
+      await saveUserData();
+      renderGroupsUI();
+      renderFilesUI();
+      updateCountersAndFooter();
+      setBoxFeedback("create-feedback", "#34d399", `Created ${finalName}`);
+      openFullExcelEditor(createdFile.id);
+    }
+
+    function downloadVaultFile(fileId) {
+      const file = userFiles.find(f => f.id === fileId);
+      if (!file) return;
+      const blob = new Blob([base64ToArrayBuffer(file.base64Data)], { type: file.mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function deleteVaultFile(fileId) {
+      if (!confirm("Delete this file permanently?")) return;
+      userFiles = userFiles.filter(f => f.id !== fileId);
+      await saveUserData();
+      renderGroupsUI();
+      renderFilesUI();
+      updateCountersAndFooter();
+    }
+
+    function getCellRefString(r, c) {
+      return `${XLSX.utils.encode_col(c)}${r + 1}`;
+    }
+
+    function openFullExcelEditor(fileId) {
+      currentEditingFile = userFiles.find(f => f.id === fileId);
+      if (!currentEditingFile) return;
+
+      document.getElementById("editor-modal").style.display = "flex";
+      document.getElementById("editor-filename").textContent = currentEditingFile.name;
+
+      const buf = base64ToArrayBuffer(currentEditingFile.base64Data);
+      currentWorkbook = XLSX.read(buf, { type: "array" });
+      currentSheetName = currentWorkbook.SheetNames[0] || "Sheet1";
+
+      if (!currentWorkbook.Sheets[currentSheetName]) {
+        currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(buildFullGridMatrix(false));
+      }
+
+      selectedRowIdx = 0;
+      selectedColIdx = 0;
+      renderSheetTabsBar();
+      renderFullSheetGrid();
+      document.getElementById("editor-status").textContent = `Full Grid (${DEFAULT_ROWS} rows × ${DEFAULT_COLS}+ cols)`;
+    }
+
+    function renderSheetTabsBar() {
+      const tabsBar = document.getElementById("sheet-tabs");
+      tabsBar.innerHTML = "";
+      currentWorkbook.SheetNames.forEach(sName => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sheet-tab-chip" + (sName === currentSheetName ? " active" : "");
+        b.textContent = sName;
+        b.addEventListener("click", () => {
+          syncGridDomToWorkbook();
+          currentSheetName = sName;
+          renderSheetTabsBar();
+          renderFullSheetGrid();
+        });
+        tabsBar.appendChild(b);
+      });
+    }
+
+    function renderFullSheetGrid() {
+      const ws = currentWorkbook.Sheets[currentSheetName];
+      const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+      const totalRows = Math.max(rawRows.length, DEFAULT_ROWS);
+      const maxColsInSheet = rawRows.reduce(
+        (maxC, r) => Math.max(maxC, Array.isArray(r) ? r.length : 0),
+        0
+      );
+      const totalCols = Math.max(maxColsInSheet, DEFAULT_COLS);
+
+      const scroller = document.getElementById("table-wrap");
+      let html = '<table class="full-sheet" id="full-excel-table"><thead><tr><th class="corner-th">#</th>';
+      for (let c = 0; c < totalCols; c++) {
+        html += `<th class="col-th">${XLSX.utils.encode_col(c)}</th>`;
+      }
+      html += "</tr></thead><tbody>";
+
+      for (let r = 0; r < totalRows; r++) {
+        const rowArr = Array.isArray(rawRows[r]) ? rawRows[r] : [];
+        html += `<tr><td class="row-th">${r + 1}</td>`;
+        for (let c = 0; c < totalCols; c++) {
+          const val = rowArr[c] !== undefined && rowArr[c] !== null ? String(rowArr[c]) : "";
+          const escaped = val
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          html += `<td class="grid-cell" contenteditable="true" data-r="${r}" data-c="${c}">${escaped}</td>`;
+        }
+        html += "</tr>";
+      }
+      html += "</tbody></table>";
+      scroller.innerHTML = html;
+
+      const formulaInput = document.getElementById("formula-bar-input");
+      const refTag = document.getElementById("active-cell-ref");
+
+      const allCells = scroller.querySelectorAll("td.grid-cell");
+      allCells.forEach(td => {
+        td.addEventListener("focus", () => {
+          selectedRowIdx = parseInt(td.getAttribute("data-r"), 10);
+          selectedColIdx = parseInt(td.getAttribute("data-c"), 10);
+          refTag.textContent = getCellRefString(selectedRowIdx, selectedColIdx);
+          formulaInput.value = td.innerText;
+        });
+
+        td.addEventListener("input", () => {
+          if (
+            parseInt(td.getAttribute("data-r"), 10) === selectedRowIdx &&
+            parseInt(td.getAttribute("data-c"), 10) === selectedColIdx
+          ) {
+            formulaInput.value = td.innerText;
+          }
+        });
+
+        td.addEventListener("keydown", (e) => {
+          const r = parseInt(td.getAttribute("data-r"), 10);
+          const c = parseInt(td.getAttribute("data-c"), 10);
+          let nextCell = null;
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            nextCell = scroller.querySelector(`td.grid-cell[data-r="${r + 1}"][data-c="${c}"]`);
+          } else if (e.key === "Tab") {
+            e.preventDefault();
+            const step = e.shiftKey ? -1 : 1;
+            nextCell = scroller.querySelector(`td.grid-cell[data-r="${r}"][data-c="${c + step}"]`);
+          }
+          if (nextCell) nextCell.focus();
+        });
+      });
+
+      formulaInput.oninput = () => {
+        const activeTd = scroller.querySelector(
+          `td.grid-cell[data-r="${selectedRowIdx}"][data-c="${selectedColIdx}"]`
+        );
+        if (activeTd) activeTd.innerText = formulaInput.value;
+      };
+
+      const firstCell = scroller.querySelector(`td.grid-cell[data-r="0"][data-c="0"]`);
+      if (firstCell) {
+        refTag.textContent = "A1";
+        formulaInput.value = firstCell.innerText;
+      }
+    }
+
+    function syncGridDomToWorkbook() {
+      const table = document.getElementById("full-excel-table");
+      if (!table) return;
+      const rowsMatrix = [];
+      table.querySelectorAll("tbody tr").forEach(tr => {
+        const rowVals = [];
+        tr.querySelectorAll("td.grid-cell").forEach(td => rowVals.push(td.innerText));
+        rowsMatrix.push(rowVals);
+      });
+      currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(rowsMatrix);
+    }
+
+    function addSheetTabToWorkbook() {
+      syncGridDomToWorkbook();
+      const nextIndex = currentWorkbook.SheetNames.length + 1;
+      let tabName = "Sheet" + nextIndex;
+      while (currentWorkbook.Sheets[tabName]) {
+        tabName = "Sheet" + (Math.floor(Math.random() * 900) + 100);
+      }
+      currentWorkbook.Sheets[tabName] = XLSX.utils.aoa_to_sheet(buildFullGridMatrix(false));
+      currentWorkbook.SheetNames.push(tabName);
+      currentSheetName = tabName;
+      renderSheetTabsBar();
+      renderFullSheetGrid();
+    }
+
+    function appendMoreRows() {
+      syncGridDomToWorkbook();
+      const data = XLSX.utils.sheet_to_json(currentWorkbook.Sheets[currentSheetName], { header: 1, defval: "" });
+      const colCount = Math.max(data[0] ? data[0].length : DEFAULT_COLS, DEFAULT_COLS);
+      for (let i = 0; i < 25; i++) {
+        data.push(new Array(colCount).fill(""));
+      }
+      currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(data);
+      renderFullSheetGrid();
+    }
+
+    function appendMoreCols() {
+      syncGridDomToWorkbook();
+      const data = XLSX.utils.sheet_to_json(currentWorkbook.Sheets[currentSheetName], { header: 1, defval: "" });
+      const rowCount = Math.max(data.length, DEFAULT_ROWS);
+      for (let r = 0; r < rowCount; r++) {
+        if (!Array.isArray(data[r])) data[r] = [];
+        for (let k = 0; k < 6; k++) data[r].push("");
+      }
+      currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(data);
+      renderFullSheetGrid();
+    }
+
+    async function saveWorkbookToVault() {
+      syncGridDomToWorkbook();
+      const outBuf = XLSX.write(currentWorkbook, { bookType: "xlsx", type: "array" });
+      currentEditingFile.base64Data = arrayBufferToBase64(outBuf);
+      currentEditingFile.updatedAt = Date.now();
+      await saveUserData();
+      renderFilesUI();
+      updateCountersAndFooter();
+      document.getElementById("editor-status").textContent = "Saved to Vault ✓";
+    }
+
+    function downloadActiveWorkbook() {
+      syncGridDomToWorkbook();
+      XLSX.writeFile(currentWorkbook, currentEditingFile.name);
+    }
+
+    // Event bindings
+    document.getElementById("auth-form").addEventListener("submit", handleAuthSubmit);
+    document.getElementById("toggle-auth-link").addEventListener("click", toggleAuthMode);
+
+    document.querySelectorAll(".mod-box").forEach(btn => {
+      btn.addEventListener("click", () => switchActiveBox(btn.getAttribute("data-mod")));
+    });
+
+    document.getElementById("add-group-btn").addEventListener("click", addNewGroup);
+    document.getElementById("upload-file-btn").addEventListener("click", handleFileUpload);
+    document.getElementById("full-blank-excel-btn").addEventListener("click", () => createNewSpreadsheet(true));
+    document.getElementById("new-excel-btn").addEventListener("click", () => createNewSpreadsheet(false));
+
+    const dropZoneEl = document.getElementById("drop-zone");
+    const fileInputEl = document.getElementById("file-input");
+    dropZoneEl.addEventListener("click", () => fileInputEl.click());
+    fileInputEl.addEventListener("change", () => updatePickedFileLabel(fileInputEl.files[0] || null));
+    dropZoneEl.addEventListener("dragover", (e) => { e.preventDefault(); dropZoneEl.classList.add("dragover"); });
+    dropZoneEl.addEventListener("dragleave", () => dropZoneEl.classList.remove("dragover"));
+    dropZoneEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZoneEl.classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        fileInputEl.files = e.dataTransfer.files;
+        updatePickedFileLabel(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("file-search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderFilesUI();
+    });
+
+    // Profile modal (Change Password & Logout inside Profile)
+    document.getElementById("open-profile-btn").addEventListener("click", () => {
+      document.getElementById("profile-name-val").textContent = currentUser.name || "Vault Member";
+      document.getElementById("profile-email-val").textContent = currentUser.email || "-";
+      document.getElementById("profile-files-val").textContent = String(userFiles.length);
+      document.getElementById("pass-msg").textContent = "";
+      document.getElementById("new-password-input").value = "";
+      document.getElementById("profile-modal").style.display = "flex";
+    });
+
+    document.getElementById("close-profile-btn").addEventListener("click", () => {
+      document.getElementById("profile-modal").style.display = "none";
+    });
+
+    document.getElementById("save-pass-btn").addEventListener("click", async () => {
+      const nextPass = document.getElementById("new-password-input").value;
+      const msgEl = document.getElementById("pass-msg");
+      if (!nextPass || nextPass.length < 6) {
+        msgEl.style.color = "#fb7185";
+        msgEl.textContent = "Password kam se kam 6 characters ka hona chahiye.";
+        return;
+      }
+      if (fbAuth && fbAuth.currentUser) {
+        try {
+          await updatePassword(fbAuth.currentUser, nextPass);
+          msgEl.style.color = "#34d399";
+          msgEl.textContent = "Password successfully update ho gaya!";
+          document.getElementById("new-password-input").value = "";
+        } catch (err) {
+          msgEl.style.color = "#fb7185";
+          msgEl.textContent = err.message || "Password update nahi ho paya.";
+        }
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", handleLogout);
+
+    // Excel Editor bindings
+    document.getElementById("add-sheet-tab-btn").addEventListener("click", addSheetTabToWorkbook);
+    document.getElementById("add-row-btn").addEventListener("click", appendMoreRows);
+    document.getElementById("add-col-btn").addEventListener("click", appendMoreCols);
+    document.getElementById("save-sheet-btn").addEventListener("click", saveWorkbookToVault);
+    document.getElementById("download-sheet-btn").addEventListener("click", downloadActiveWorkbook);
+    document.getElementById("close-editor-btn").addEventListener("click", () => {
+      document.getElementById("editor-modal").style.display = "none";
+    });
+
+    await initFirebase();
+  </script>
+</body>
+</html>
